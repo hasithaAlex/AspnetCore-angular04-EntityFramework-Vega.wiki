@@ -28,6 +28,7 @@
 * webpack.config.vendor.js (complie and configure other 3'ed party libs)
 		
 
+
 ## Program.cs
 <pre>
 namespace WebApplicationBasic
@@ -37,10 +38,10 @@ namespace WebApplicationBasic
         public static void Main(string[] args)
         {
             var host = new WebHostBuilder()
-                .UseKestrel()
-                .UseContentRoot(Directory.GetCurrentDirectory())
-                .UseIISIntegration()
-                .UseStartup<Startup>()
+                .UseKestrel() //use kestrel http web server
+                .UseContentRoot(Directory.GetCurrentDirectory()) //telling about root of our application
+                .UseIISIntegration() //enabling IIS Integration
+                .UseStartup<Startup>() //Specify the startUp class
                 .Build();
 
             host.Run();
@@ -48,3 +49,88 @@ namespace WebApplicationBasic
     }
 }
 </pre>
+
+## Startup.cs
+<pre>
+
+namespace WebApplicationBasic
+{
+    public class Startup
+    {
+        public Startup(IHostingEnvironment env)
+        {
+            var builder = new ConfigurationBuilder()
+                .SetBasePath(env.ContentRootPath)
+                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+                .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true)
+                .AddEnvironmentVariables();
+            Configuration = builder.Build();
+        }
+
+        public IConfigurationRoot Configuration { get; }
+
+        
+        
+        
+        
+        // This method gets called by the runtime. Use this method to add services to the container.
+        /****this methord Used for Dependency injection*/
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddDbContext<VegaDbContext>(options => options.UseSqlServer(""));
+            
+            // Add framework services.
+            services.AddMvc();
+            
+        }
+        /**********************end */
+        
+        
+        
+        
+        
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+        {
+            /*****************This methord used to loggin*/    
+            loggerFactory.AddConsole(Configuration.GetSection("Logging")); 
+            loggerFactory.AddDebug();
+            /*****************end */
+
+
+            /*****************Configer request processing pipeline(only use in dev environment) */    
+            if (env.IsDevelopment())/*****************If you in the developer environment*/    
+            {
+                /*****************Add developer exeception page*/    
+                app.UseDeveloperExceptionPage();
+                /*****************When you change client side files Web pack automatically 
+                ******************compile that and push changes to web bowser*/
+                app.UseWebpackDevMiddleware(new WebpackDevMiddlewareOptions {
+                    HotModuleReplacement = true
+                });
+            }
+            else
+            {
+                app.UseExceptionHandler("/Home/Error");
+            }
+
+            /*****************will be able to serve static files like images styles */    
+            app.UseStaticFiles();
+
+            /*****************according to request base on route it fowerd in to action and controller */
+            app.UseMvc(routes =>
+            {
+                routes.MapRoute(
+                    name: "default",
+                    template: "{controller=Home}/{action=Index}/{id?}");
+
+                routes.MapSpaFallbackRoute(
+                    name: "spa-fallback",
+                    defaults: new { controller = "Home", action = "Index" });
+            });
+            
+        }
+    }
+}
+</pre>
+
