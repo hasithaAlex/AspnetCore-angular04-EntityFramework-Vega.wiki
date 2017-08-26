@@ -14,9 +14,11 @@
 * Controllers
 * Views
 * wwwroot (where we put public assets)
-1. 	 dist/main-client.js (commilat ion of angularJs to JS)
-1.    	 dist/vender.js (commilation of other 3'ed party js libs)-	
-1.    	 dist/vender.css (commilation of other 3'ed party css libs)
+<pre>
+ 	 dist/main-client.js (commilat ion of angularJs to JS)
+    	 dist/vender.js (commilation of other 3'ed party js libs)-	
+    	 dist/vender.css (commilation of other 3'ed party css libs)
+</pre>
 * appsettings.json (to store application settings / old - web.config) 
 * Program.cs (where the application starts)
 * Startup.cs (where the application starts) 	
