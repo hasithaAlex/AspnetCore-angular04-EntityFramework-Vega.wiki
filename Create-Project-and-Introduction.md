@@ -150,4 +150,7 @@ ItemGroup
 run command to restore dependency in csproj
 <pre>
 > dotnet restore
+> dotnet watch
+> dotnet watch run
 </pre>
+
