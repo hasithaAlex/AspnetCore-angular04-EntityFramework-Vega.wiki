@@ -1,8 +1,8 @@
 * use yeoman for create the project 
 <pre>
 > yo aspnetcore-spa
->Angular <<Enter
->.csproj <<Enter
+> Angular <<Enter
+> .csproj <<Enter
 </pre>
 
 * Run your application 
