@@ -1,16 +1,16 @@
-* use yeoman for create the project 
-<pre>
-> yo aspnetcore-spa
-> Angular <<Enter
-> .csproj <<Enter
+##  use yeoman for create the project 
+ <pre>
+ yo aspnetcore-spa
+ Angular --Enter
+ .csproj --Enter
 </pre>
 
-* Run your application 
+## Run your application 
 <pre>
 >dotnet run
 </pre>
 
-* Project Structure
+## Project Structure
 -Controllers
 -Views
 -wwwroot (where we put public assets)
