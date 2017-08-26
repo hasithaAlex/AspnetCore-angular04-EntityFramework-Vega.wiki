@@ -134,3 +134,8 @@ namespace WebApplicationBasic
 }
 </pre>
 
+## Environments 
+* Development
+* Staging 
+* Productions
+ 
