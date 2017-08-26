@@ -139,3 +139,15 @@ namespace WebApplicationBasic
 * Staging 
 * Productions
  
+## .NET Watch Tool(recompile your C# code on the fly and deploy)
+Edit .csproj file
+<pre>
+<ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.DotNet.Watcher.Tools" Version="1.0.0" />
+</ItemGroup>
+</pre>
+
+run command to restore dependency in csproj
+<pre>
+> dotnet restore
+</pre>
