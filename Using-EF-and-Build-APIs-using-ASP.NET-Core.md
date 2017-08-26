@@ -19,3 +19,12 @@ namespace vega.Persistence
     }
 }
 </pre>
+
+## Add DbContext to Startup.cs
+ public void ConfigureServices(IServiceCollection services)
+ {
+      services.AddDbContext<VegaDbContext>(options => options.UseSqlServer(""));
+            
+      // Add framework services.
+      services.AddMvc();           
+ }
