@@ -27,3 +27,24 @@
 * webpack.config.js (bundler for client side code > how they process and where they shoud store)
 * webpack.config.vendor.js (complie and configure other 3'ed party libs)
 		
+
+## Program.cs
+<pre>
+namespace WebApplicationBasic
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var host = new WebHostBuilder()
+                .UseKestrel()
+                .UseContentRoot(Directory.GetCurrentDirectory())
+                .UseIISIntegration()
+                .UseStartup<Startup>()
+                .Build();
+
+            host.Run();
+        }
+    }
+}
+</pre>
