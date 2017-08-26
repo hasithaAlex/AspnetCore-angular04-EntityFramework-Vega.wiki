@@ -30,3 +30,28 @@ namespace vega.Persistence
       services.AddMvc();           
  }
 </pre>
+
+## using Configuration 
+Edit appsettings.json to add database details to connect  
+<pre>
+{
+  "ConnectionStrings":{
+    "Default":"server=localhost; database=vega; user id=sa; password=MyComplexPassword"
+  },
+  "Logging": {
+    "IncludeScopes": false,
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information"
+    }
+  }
+}
+</pre>
+
+## Add database connection to application
+
+1. 1st way 
+services.AddDbContext<VegaDbContext>(options => options.UseSqlServer(Configuration["ConnectionStrings:Default"]));
+1. 2ed way
+services.AddDbContext<VegaDbContext>(options => options.UseSqlServer (Configuration.GetConnectionString ("Default")));
