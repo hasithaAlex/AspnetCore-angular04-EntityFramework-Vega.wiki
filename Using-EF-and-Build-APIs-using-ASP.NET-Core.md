@@ -62,5 +62,8 @@ services.AddDbContext<VegaDbContext>(options => options.UseSqlServer (Configurat
 
 ## Todo the Migration 
 <pre>
-dotnet ef migrations add InitialModel
+>dotnet ef migrations add InitialModel
+>dotnet ef migrations remove
+>dotnet ef database update
 </pre>
+
