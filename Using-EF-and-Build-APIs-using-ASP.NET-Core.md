@@ -51,11 +51,14 @@ Edit appsettings.json to add database details to connect
 
 ## Add database connection to application
 
-1. 1st way 
+1st way 
 <pre>
 services.AddDbContext<VegaDbContext>(options => options.UseSqlServer(Configuration["ConnectionStrings:Default"]));
 </pre>
-1. 2ed way
+2ed way
 <pre>
 services.AddDbContext<VegaDbContext>(options => options.UseSqlServer (Configuration.GetConnectionString ("Default")));
 </pre>
+
+## Todo the Migration 
+dotnet ef migrations add InitialModel
