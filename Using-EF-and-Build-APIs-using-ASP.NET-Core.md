@@ -67,3 +67,9 @@ services.AddDbContext<VegaDbContext>(options => options.UseSqlServer (Configurat
 >dotnet ef database update
 </pre>
 
+## To downgrade the DB 
+<pre>
+>dotnet ef database update __migrationName__
+>dotnet ef database update 0
+</pre>
+
